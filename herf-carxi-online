@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#082c1b">
+<title>Hərf Çarxı — 4-lük Komanda</title>
+<style>
+:root{--bg:#071b12;--panel:#102c1d;--panel2:#153b27;--green:#37d879;--lime:#b7f36b;--gold:#ffcf57;--text:#f3fff6;--muted:#b5cdbd;--red:#ff7373}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17472d 0,#071b12 58%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;color:inherit}button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:980px;margin:auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 16px}
+.logo{font-weight:900;font-size:clamp(18px,4vw,25px);letter-spacing:.3px}.logo span{color:var(--lime)}
+.stats{background:#0d291b;border:1px solid #28563b;border-radius:14px;padding:9px 12px;min-width:155px}
+.statsline{display:flex;justify-content:space-between;font-size:13px;font-weight:800}.bar{height:8px;background:#294637;border-radius:99px;overflow:hidden;margin-top:7px}.fill{height:100%;width:0;background:linear-gradient(90deg,#37d879,#c1ff73);transition:width .4s}
+.panel{background:linear-gradient(150deg,#143b27,#0d291b);border:1px solid #28563b;border-radius:20px;padding:18px;box-shadow:0 12px 35px #0003;margin-bottom:14px}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(24px,5vw,38px);line-height:1.1;margin-bottom:8px}h2{font-size:20px;margin-bottom:10px}p{color:var(--muted)}
+.primary{background:linear-gradient(90deg,#29c66c,#9be45b);color:#082014;font-weight:900;border-radius:14px;padding:14px 22px;box-shadow:0 5px 18px #27ca6b33}
+.secondary{background:#234b33;border:1px solid #3a7550;border-radius:12px;padding:10px 14px;font-weight:750}
+.small{font-size:12px;color:var(--muted)}
+.home{text-align:center;padding:35px 18px}.ball{font-size:58px;margin:8px}.home .primary{font-size:18px;min-width:190px}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.matching{display:none;text-align:center;padding:30px}.spinball{font-size:48px;animation:spin 1.2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.game{display:none}.letterbar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.letter{font-size:36px;font-weight:1000;color:#102619;background:var(--lime);width:72px;height:72px;border-radius:20px;display:grid;place-items:center;box-shadow:0 0 30px #b7f36b55}
+.timer{font-weight:900;color:var(--gold);font-size:18px}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.team{background:#0a2417;border:1px solid #28563b;border-radius:16px;padding:12px}
+.teamhead{display:flex;justify-content:space-between;align-items:center;font-weight:900;margin-bottom:8px}
+.slots{display:grid;gap:8px}
+.slot{display:flex;align-items:center;gap:9px;min-height:72px;background:#173b27;border:1px dashed #497a58;border-radius:12px;padding:8px;text-align:left;width:100%;transition:.2s}
+.slot.active{border:2px solid var(--lime);box-shadow:0 0 16px #a9ee5b22}
+.slot.filled{border-style:solid;border-color:#438a5b}
+.posicon{width:36px;height:36px;border-radius:10px;background:#24553a;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.slotinfo{min-width:0;flex:1}.slotname{font-size:12px;color:#bdd6c5}.playername{font-weight:850;line-height:1.2}.playerextra{font-size:11px;color:var(--muted)}.rating{font-weight:900;color:var(--gold)}
+.wheelbox{margin:12px auto;text-align:center}.wheel{width:min(260px,65vw);aspect-ratio:1;border-radius:50%;border:8px solid #e6c55b;background:conic-gradient(from 0deg,#246c40 0 14.4deg,#143c27 14.4deg 28.8deg,#2d8150 28.8deg 43.2deg,#143c27 43.2deg 57.6deg,#246c40 57.6deg 72deg,#143c27 72deg 86.4deg,#2d8150 86.4deg 100.8deg,#143c27 100.8deg 115.2deg,#246c40 115.2deg 129.6deg,#143c27 129.6deg 144deg,#2d8150 144deg 158.4deg,#143c27 158.4deg 172.8deg,#246c40 172.8deg 187.2deg,#143c27 187.2deg 201.6deg,#2d8150 201.6deg 216deg,#143c27 216deg 230.4deg,#246c40 230.4deg 244.8deg,#143c27 244.8deg 259.2deg,#2d8150 259.2deg 273.6deg,#143c27 273.6deg 288deg,#246c40 288deg 302.4deg,#143c27 302.4deg 316.8deg,#2d8150 316.8deg 331.2deg,#143c27 331.2deg 345.6deg,#246c40 345.6deg 360deg);display:grid;place-items:center;margin:0 auto;position:relative;transition:transform 3s cubic-bezier(.12,.78,.18,1)}
+.wheel:after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#f6d36c;border:4px solid #143c27}
+.wheelletters{position:absolute;inset:0}.wheelletters span{position:absolute;left:50%;top:50%;transform-origin:0 0;font-size:14px;font-weight:900;color:#f3fff6;text-shadow:0 1px 3px #000}
+.pointer{color:var(--gold);font-size:24px;line-height:1}
+.actions{text-align:center;margin:12px}.actions button{min-width:150px}
+.players{display:none;position:fixed;inset:0;background:#0009;z-index:5;padding:14px;align-items:center;justify-content:center}
+.modal{max-width:650px;width:100%;max-height:90vh;overflow:auto;background:#0d291b;border:1px solid #45875c;border-radius:20px;padding:16px}
+.playergrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.playercard{background:#173b27;border:1px solid #315f42;border-radius:12px;padding:10px;text-align:left;display:flex;gap:8px;align-items:center}
+.playercard:hover{border-color:var(--lime);background:#205337}
+.avatar{width:42px;height:42px;border-radius:12px;background:#275b3c;display:grid;place-items:center;font-weight:900;color:var(--lime)}
+.cardtxt{min-width:0;flex:1}.cardname{font-weight:850;font-size:14px}.cardmeta{font-size:11px;color:var(--muted)}.cardrating{color:var(--gold);font-weight:900}
+.result{display:none;text-align:center}.resultscore{font-size:28px;font-weight:1000;margin:12px}.analysis{background:#0a2417;border-radius:14px;padding:14px;text-align:left;line-height:1.55}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#f0d15f;color:#152619;padding:10px 15px;border-radius:99px;font-weight:850;z-index:9;display:none}
+.footer{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+@media(max-width:600px){.wrap{padding:10px}.panel{padding:13px}.teams{grid-template-columns:1fr}.playergrid{grid-template-columns:1fr}.stats{min-width:140px}.slot{min-height:66px}.team{padding:10px}.letter{width:60px;height:60px;font-size:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">⚽ HƏRF ÇARXI <span>4-LÜK</span></div><div class="stats"><div class="statsline"><span>🏆 <b id="cups">0</b></span><span>4K hədəfi</span></div><div class="bar"><div class="fill" id="progress"></div></div><div class="small" id="progressText">0 / 4000 kupa</div></div></header>
+<section class="panel home" id="home"><div class="ball">⚽</div><h1>4-lük Komandanı qur!</h1><p>Hərf çarxını fırlat, ulduz futbolçuları seç və rəqibini məğlub et.</p><button class="primary" id="play">▶ OYNA</button><p class="small" style="margin:14px 0 0">4 raund · 4 mövqe · +10 kupa / qələbə</p></section>
+<section class="panel matching" id="matching"><div class="spinball">⚽</div><h2>Rəqib axtarılır...</h2><p id="matchmsg">Komandalar hazırlanır</p></section>
+<section class="panel game" id="game">
+<div class="toprow"><h2>Matç heyətləri</h2><button class="secondary" id="sound">🔊 Səs: Açıq</button></div>
+<div class="teams">
+<div class="team"><div class="teamhead"><span>🟢 Sənin komandan</span><span id="myscore">—</span></div><div class="slots" id="mySlots"></div></div>
+<div class="team"><div class="teamhead"><span>🔴 Rəqib (AI)</span><span id="aiscore">—</span></div><div class="slots" id="aiSlots"></div></div>
+</div>
+<div class="wheelbox"><div class="pointer">▼</div><div class="wheel" id="wheel"><div class="wheelletters" id="wheelletters"></div></div><div class="letterbar"><div class="letter" id="letter">?</div><div><div class="timer" id="timer">20 saniyə</div><div class="small" id="roundtext">1-ci raund</div></div></div><button class="primary" id="spin">🎡 ÇARXI FIRLAT</button></div>
+<div class="small" style="text-align:center">Hərf çıxdıqdan sonra heyətində boş mövqeyə toxun və futbolçu seç.</div>
+</section>
+<section class="panel result" id="result"><h1 id="resultTitle">Matç bitdi!</h1><div class="resultscore" id="scoreline"></div><div class="analysis" id="analysis"></div><p id="reward"></p><button class="primary" id="again">YENİ MATÇ</button> <button class="secondary" id="back">ƏSAS MENYU</button></section>
+</div>
+<div class="players" id="modal"><div class="modal"><div class="toprow"><div><h2>Futbolçu seç</h2><p class="small" id="modalSub"></p></div><button class="secondary" id="close">✕</button></div><div class="playergrid" id="playergrid"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const letters=["A","B","C","Ç","D","E","F","G","H","X","İ","J","K","L","M","N","O","Ö","P","R","S","T","V","Y","Z"];
+const positions=["Qapıçı","Müdafiəçi","Orta saha","Hücumçu"],icons=["🧤","🛡️","🎯","⚡"];
+// Demo player catalog: real footballers, game ratings are illustrative, not live statistics.
+const db={
+A:[["Alisson","Qapıçı","Liverpool / Braziliya",90],["Achraf Hakimi","Müdafiəçi","PSG / Mərakeş",89],["Antoine Griezmann","Hücumçu","Fransa",88],["Andrés Iniesta","Orta saha","İspaniya",91]],
+B:[["Bukayo Saka","Hücumçu","Arsenal / İngiltərə",89],["Bellingham, Jude","Orta saha","Real Madrid / İngiltərə",91],["Bernardo Silva","Orta saha","Man. City / Portuqaliya",89],["Benzema, Karim","Hücumçu","Fransa",90]],
+C:[["Cristiano Ronaldo","Hücumçu","Portuqaliya",91],["Casemiro","Orta saha","Man. United / Braziliya",87],["Courtois, Thibaut","Qapıçı","Real Madrid / Belçika",90],["Cafu","Müdafiəçi","Braziliya",89]],
+Ç:[["Çalhanoğlu, Hakan","Orta saha","Inter / Türkiyə",88],["Çivu, Cristian","Müdafiəçi","Rumıniya",84],["Çorluka, Vedran","Müdafiəçi","Xorvatiya",82]],
+D:[["De Bruyne, Kevin","Orta saha","Belçika",92],["Donnarumma, Gianluigi","Qapıçı","İtaliya",89],["Drogba, Didier","Hücumçu","Kot-d’İvuar",90],["Dani Alves","Müdafiəçi","Braziliya",88]],
+E:[["Ederson","Qapıçı","Man. City / Braziliya",88],["Erling Haaland","Hücumçu","Man. City / Norveç",92],["Eto’o, Samuel","Hücumçu","Kamerun",89],["Éder Militão","Müdafiəçi","Real Madrid / Braziliya",87]],
+F:[["Federico Valverde","Orta saha","Real Madrid / Uruqvay",89],["Foden, Phil","Orta saha","Man. City / İngiltərə",89],["Fernando Torres","Hücumçu","İspaniya",88],["Fabio Cannavaro","Müdafiəçi","İtaliya",89]],
+G:[["Gianluigi Buffon","Qapıçı","İtaliya",90],["Gavi","Orta saha","Barcelona / İspaniya",86],["Gabriel Magalhães","Müdafiəçi","Arsenal / Braziliya",87],["Gareth Bale","Hücumçu","Uels",88]],
+H:[["Harry Kane","Hücumçu","İngiltərə",91],["Heung-min Son","Hücumçu","Tottenham / Koreya",88],["Haaland, Erling","Hücumçu","Norveç",92],["Hugo Lloris","Qapıçı","Fransa",86]],
+X:[["Xavi","Orta saha","İspaniya",91],["Xabi Alonso","Orta saha","İspaniya",89],["Xhaka, Granit","Orta saha","İsveçrə",86],["Xavi Simons","Orta saha","Leipzig / Niderland",86]],
+İ:[["İbrahimović, Zlatan","Hücumçu","İsveç",90],["İlkay Gündoğan","Orta saha","Almaniya",87],["İvan Rakitić","Orta saha","Xorvatiya",87],["İker Casillas","Qapıçı","İspaniya",91]],
+J:[["Jude Bellingham","Orta saha","Real Madrid / İngiltərə",91],["João Cancelo","Müdafiəçi","Portuqaliya",88],["Jorginho","Orta saha","İtaliya",86],["Jairzinho","Hücumçu","Braziliya",89]],
+K:[["Kylian Mbappé","Hücumçu","Fransa",93],["Kevin De Bruyne","Orta saha","Belçika",92],["Kane, Harry","Hücumçu","İngiltərə",91],["Kaká","Orta saha","Braziliya",89]],
+L:[["Lionel Messi","Hücumçu","Argentina",94],["Luka Modrić","Orta saha","Xorvatiya",90],["Lewandowski, Robert","Hücumçu","Polşa",91],["Lamine Yamal","Hücumçu","Barcelona / İspaniya",88]],
+M:[["Mohamed Salah","Hücumçu","Liverpool / Misir",90],["Messi, Lionel","Hücumçu","Argentina",94],["Modrić, Luka","Orta saha","Xorvatiya",90],["Maignan, Mike","Qapıçı","Milan / Fransa",88],["Manuel Neuer","Qapıçı","Almaniya",90],["Maldini, Paolo","Müdafiəçi","İtaliya",92],["Mbappé, Kylian","Hücumçu","Fransa",93]],
+N:[["Neymar","Hücumçu","Braziliya",90],["N’Golo Kanté","Orta saha","Fransa",88],["Nesta, Alessandro","Müdafiəçi","İtaliya",89],[" Neuer, Manuel","Qapıçı","Almaniya",90]],
+O:[["Oliver Kahn","Qapıçı","Almaniya",89],["Ousmane Dembélé","Hücumçu","Fransa",87],["Olivier Giroud","Hücumçu","Fransa",86],["Oscar","Orta saha","Braziliya",85]],
+Ö:[["Özil, Mesut","Orta saha","Almaniya",88],["Ödegaard, Martin","Orta saha","Arsenal / Norveç",89],["Ömer Toprak","Müdafiəçi","Türkiyə",82]],
+P:[["Pelé","Hücumçu","Braziliya",96],["Pedri","Orta saha","Barcelona / İspaniya",88],["Paolo Maldini","Müdafiəçi","İtaliya",92],["Peter Schmeichel","Qapıçı","Danimarka",89]],
+R:[["Ronaldo Nazário","Hücumçu","Braziliya",94],["Rúben Dias","Müdafiəçi","Man. City / Portuqaliya",89],["Rodri","Orta saha","Man. City / İspaniya",91],["Roberto Carlos","Müdafiəçi","Braziliya",90]],
+S:[["Sergio Ramos","Müdafiəçi","İspaniya",89],["Sadio Mané","Hücumçu","Seneqal",88],["Steven Gerrard","Orta saha","İngiltərə",89],["Schmeichel, Kasper","Qapıçı","Danimarka",85]],
+T:[["Ter Stegen, Marc","Qapıçı","Barcelona / Almaniya",88],["Thierry Henry","Hücumçu","Fransa",91],["Toni Kroos","Orta saha","Almaniya",90],["Trent Alexander-Arnold","Müdafiəçi","İngiltərə",88]],
+V:[["Virgil van Dijk","Müdafiəçi","Liverpool / Niderland",90],["Vinícius Júnior","Hücumçu","Real Madrid / Braziliya",91],["Viktor Gyökeres","Hücumçu","İsveç",88],["Vítor Baía","Qapıçı","Portuqaliya",87]],
+Y:[["Yaya Touré","Orta saha","Kot-d’İvuar",89],["Yashin, Lev","Qapıçı","SSRİ",92],["Yıldız, Kenan","Hücumçu","Juventus / Türkiyə",85],["Yann Sommer","Qapıçı","İsveçrə",86]],
+Z:[["Zinedine Zidane","Orta saha","Fransa",93],["Zlatan Ibrahimović","Hücumçu","İsveç",90],["Zanetti, Javier","Müdafiəçi","Argentina",88],["Zico","Hücumçu","Braziliya",91]]
+};
+const fallbackByPos={ "Qapıçı":[["Jan Oblak","Qapıçı","Sloveniya",89]],"Müdafiəçi":[["Sergio Ramos","Müdafiəçi","İspaniya",89]],"Orta saha":[["Andrés Iniesta","Orta saha","İspaniya",91]],"Hücumçu":[["David Villa","Hücumçu","İspaniya",88]]};
+const $=id=>document.getElementById(id);let cups=Number(localStorage.getItem("hc_cups")||0),round=0,curLetter="",timer=20,timerId=null,my=[],ai=[],used=[],selectedSlot=null,soundOn=true,spinning=false;
+function updateCups(){ $("cups").textContent=cups;$("progress").style.width=Math.min(100,cups/40)+"%";$("progressText").textContent=`${cups.toLocaleString("az-AZ")} / 4,000 kupa`; }
+function renderSlots(){renderTeam("mySlots",my,true);renderTeam("aiSlots",ai,false);}
+function renderTeam(id,arr,isMine){$(id).innerHTML=positions.map((p,i)=>{let x=arr[i];return `<button class="slot ${x?"filled":""} ${isMine&&round<4&&!x?"active":""}" ${isMine&&!x&&round<4?'onclick="chooseSlot('+i+')"':''}><span class="posicon">${icons[i]}</span><span class="slotinfo"><span class="slotname">${p}</span><br><span class="playername">${x?x[0]:"Boş yer — seç"}</span><br><span class="playerextra">${x?x[1]+" · "+x[2]:""}</span></span><span class="rating">${x?x[3]:"—"}</span></button>`}).join("");}
+function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2200)}
+function show(id){["home","matching","game","result"].forEach(x=>$(x).style.display="none");$(id).style.display="block"}
+function makeWheel(){let container=$("wheelletters");container.innerHTML="";letters.forEach((l,i)=>{let sp=document.createElement("span");let ang=(i*360/letters.length)-90;sp.style.transform=`rotate(${ang}deg) translate(0,-${$("wheel").clientWidth*.39}px) rotate(${-ang}deg)`;sp.textContent=l;container.append(sp);});}
+function play(){my=[];ai=[];used=[];round=0;spinning=false;renderSlots();$("letter").textContent="?";$("timer").textContent="20 saniyə";$("roundtext").textContent="1-ci raund";show("matching");let msgs=["Rəqib tapıldı!","Heyətlər hazırlanır...","Matç otağı açılır..."];let n=0;$("matchmsg").textContent=msgs[0];let it=setInterval(()=>{$("matchmsg").textContent=msgs[++n%msgs.length]},650);setTimeout(()=>{clearInterval(it);show("game");makeWheel();$("spin").disabled=false;},1900);}
+function spin(){if(spinning||round>=4)return;spinning=true;$("spin").disabled=true;clearTimer();curLetter=letters[Math.floor(Math.random()*letters.length)];const index=letters.indexOf(curLetter);let extra=360*(4+Math.floor(Math.random()*3))+(360-index*360/letters.length);$("wheel").style.transform=`rotate(${extra}deg)`;setTimeout(()=>{spinning=false;$("letter").textContent=curLetter;$("roundtext").textContent=`${round+1}-ci raund · ${positions[round]}`;$("spin").disabled=false;timer=20;$("timer").textContent=timer+" saniyə";beginTimer();toast("Hərf: "+curLetter+" — mövqe seç!");autoAI(curLetter,round);},3050);}
+function beginTimer(){timerId=setInterval(()=>{timer--;$("timer").textContent=timer+" saniyə";if(timer<=5)$("timer").style.color="var(--red)";if(timer<=0){clearTimer();autoPick();}},1000)}
+function clearTimer(){clearInterval(timerId);timerId=null;$("timer").style.color="var(--gold)"}
+function chooseSlot(i){if(round>=4||!curLetter||my[i]||selectedSlot!==null)return;selectedSlot=i;clearTimer();openPlayers(i);}
+function openPlayers(i){$("modalSub").textContent=`${curLetter} hərfi · ${positions[i]} mövqeyi`;let candidates=db[curLetter]||[];if(!candidates.length)candidates=fallbackByPos[positions[i]];candidates=candidates.filter(p=>!used.includes(p[0]));if(!candidates.length)candidates=db[curLetter];$("playergrid").innerHTML=candidates.map((p,j)=>`<button class="playercard" onclick="pickPlayer(${j})"><span class="avatar">${p[0].split(" ").map(x=>x[0]).slice(0,2).join("")}</span><span class="cardtxt"><span class="cardname">${p[0]}</span><br><span class="cardmeta">${p[1]} · ${p[2]}</span></span><span class="cardrating">${p[3]}</span></button>`).join("");window.currentCandidates=candidates;$("modal").style.display="flex";}
+function pickPlayer(j){let p=window.currentCandidates[j];my[selectedSlot]=p;used.push(p[0]);$("modal").style.display="none";selectedSlot=null;clearTimer();round++;renderSlots();if(round<4){curLetter="";$("letter").textContent="?";$("timer").textContent="Çarxı fırlat";$("spin").disabled=false;}else finishRound();}
+function autoPick(){if(round>=4)return;let candidates=(db[curLetter]||fallbackByPos[positions[round]]).filter(p=>!used.includes(p[0]));if(!candidates.length)candidates=db[curLetter]||fallbackByPos[positions[round]];let p=candidates[Math.floor(Math.random()*candidates.length)];let empty=my.findIndex(x=>!x);if(empty<0)empty=round;my[empty]=p;used.push(p[0]);round++;renderSlots();toast("Vaxt bitdi! "+p[0]+" seçildi.");if(round<4){curLetter="";$("letter").textContent="?";$("timer").textContent="Çarxı fırlat";$("spin").disabled=false;}else finishRound();}
+function autoAI(l,pos){let candidates=(db[l]||fallbackByPos[positions[pos]]).filter(p=>!ai.some(x=>x&&x[0]===p[0]));if(!candidates.length)candidates=db[l]||fallbackByPos[positions[pos]];let p=candidates[Math.floor(Math.random()*candidates.length)];ai[pos]=p;renderSlots();}
+function calc(arr){let sum=0,detail=[];arr.forEach((p,i)=>{if(!p)return;let rating=p[3],fit=p[1]===positions[i]?1:({ "Qapıçı":.55,"Müdafiəçi":.78,"Orta saha":.82,"Hücumçu":.8}[positions[i]]);let val=rating*fit;sum+=val;detail.push({p,i,fit,val});});let chemistry=arr.filter(Boolean).length===4?2:0;return {sum:sum+chemistry,detail,chemistry};}
+function finishRound(){clearTimer();$("spin").disabled=true;let a=calc(my),b=calc(ai);$("myscore").textContent=Math.round(a.sum);$("aiscore").textContent=Math.round(b.sum);setTimeout(()=>finish(a,b),500);}
+function finish(a,b){let win=a.sum>b.sum,draw=Math.round(a.sum)===Math.round(b.sum);if(win)cups+=10;localStorage.setItem("hc_cups",cups);updateCups();$("resultTitle").textContent=draw?"🤝 Bərabərlik!":win?"🏆 QƏLƏBƏ!":"⚽ Məğlubiyyət";$("scoreline").textContent=`${Math.round(a.sum)} — ${Math.round(b.sum)}`;let analysis=win?"Sənin heyətin daha güclü alındı!":"Rəqib heyət balansı və mövqe uyğunluğu ilə üstün oldu.";if(draw)analysis="Komandaların gücü bərabər oldu. Növbəti matçda fərqi yarat!";analysis+=" "+(a.detail.filter(x=>x.fit===1).length>=3?"Mövqe uyğunluğu komandanın gücünü artırdı.":"Mövqe uyğunluğunu yaxşılaşdırmaq daha yüksək xal gətirə bilər.");analysis+=` Sənin heyət reytinqi ${Math.round(a.sum)}, rəqibin ${Math.round(b.sum)}.`;$("analysis").textContent=analysis;$("reward").textContent=win?"+10 kupa qazandın!":draw?"Kupa dəyişmədi.":"Kupa dəyişmədi. 4K hədəfinə davam!";show("result");}
+$("play").onclick=play;$("spin").onclick=spin;$("again").onclick=play;$("back").onclick=()=>show("home");$("close").onclick=()=>{$("modal").style.display="none";selectedSlot=null;beginTimer()};$("sound").onclick=()=>{soundOn=!soundOn;$("sound").textContent=soundOn?"🔊 Səs: Açıq":"🔇 Səs: Sönülü";};updateCups();makeWheel();
+</script>
+</body></html>
